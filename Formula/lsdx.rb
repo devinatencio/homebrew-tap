@@ -1,12 +1,13 @@
 class Lsdx < Formula
   desc "Fast, colorful ls alternative with Git and disk-usage views"
   homepage "https://github.com/devinatencio/lsdx"
-  url "https://github.com/devinatencio/lsdx/archive/refs/tags/v1.1.1.tar.gz"
-  sha256 "19a45fdfaf60ec1f428216ddce48d222d878e9366b25248058c0eda4840d5a1f"
+  url "https://github.com/devinatencio/lsdx/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "ae7151d9f0ac3d0606c888d4b04c37070dfaab77721b29fc35aa964808d4bb66"
   license "MIT"
   head "https://github.com/devinatencio/lsdx.git", branch: "main"
 
   depends_on "go" => :build
+  depends_on "ripgrep"
 
   def install
     ldflags = "-X github.com/devinatencio/lsdx/internal/version.Version=#{version}"
@@ -23,5 +24,8 @@ class Lsdx < Formula
 
     (testpath/"hello.txt").write "hi\n"
     assert_match "hello.txt", shell_output("#{bin}/lsdx --color=never #{testpath}")
+
+    (testpath/"code.go").write "package main\n"
+    assert_match "code.go:1:package main", shell_output("#{bin}/lsdx grep package #{testpath}")
   end
 end
