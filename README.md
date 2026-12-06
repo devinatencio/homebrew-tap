@@ -1,4 +1,6 @@
-# Homebrew tap for lsdx
+# Homebrew tap for lsdx and portdx
+
+## lsdx
 
 Install [lsdx](https://github.com/devinatencio/lsdx) on macOS:
 
@@ -19,17 +21,55 @@ Or build the latest `main`:
 brew install --HEAD devinatencio/tap/lsdx
 ```
 
-The formula builds from source with Go, so no prebuilt binary, code signing,
-or notarization is involved. Homebrew installs the man page and bash, zsh and
-fish completions alongside the `lsdx` binary.
+## portdx
+
+Install [portdx](https://github.com/devinatencio/portdx):
+
+```sh
+brew install devinatencio/tap/portdx
+```
+
+Upgrade:
+
+```sh
+brew update
+brew upgrade portdx
+```
+
+Or build the latest `main`:
+
+```sh
+brew install --HEAD devinatencio/tap/portdx
+```
+
+The formula builds from source with Go. It installs the `portdx` binary,
+`portdx.1` man page, README, and uses the MIT license.
 
 ## Maintainer workflow
 
-After tagging a release in `devinatencio/lsdx`, update `Formula/lsdx.rb`:
+After tagging a release in `devinatencio/portdx`, update
+`Formula/portdx.rb`:
 
-1. Bump `url` to the new tag or release asset.
-2. Run `brew fetch --force --build-from-source devinatencio/tap/lsdx` and
-   replace `sha256` with the reported checksum.
-3. Test with `brew install --build-from-source devinatencio/tap/lsdx` and
-   `brew test devinatencio/tap/lsdx`.
-4. Commit and push this tap.
+1. Build the source release asset from the portdx checkout:
+
+   ```sh
+   cd ../portdx
+   ./scripts/package-homebrew-source.sh
+   ```
+
+   The release asset is written to `dist/portdx-<version>-source.tar.gz`.
+   Upload that exact file to the GitHub release for the tag.
+
+3. Bump `url` and `sha256` in `Formula/portdx.rb`.
+
+4. Test with:
+
+   ```sh
+   brew install --build-from-source devinatencio/tap/portdx
+   brew test devinatencio/tap/portdx
+   ```
+
+5. Commit and push this tap.
+
+The same workflow applies to `lsdx`; update `Formula/lsdx.rb` and its release
+asset or archive URL.
