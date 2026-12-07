@@ -1,8 +1,8 @@
 class Lsdx < Formula
   desc "Fast, colorful ls alternative with Git and disk-usage views"
   homepage "https://github.com/devinatencio/lsdx"
-  url "https://github.com/devinatencio/lsdx/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "ae7151d9f0ac3d0606c888d4b04c37070dfaab77721b29fc35aa964808d4bb66"
+  url "https://github.com/devinatencio/lsdx/archive/refs/tags/v1.2.1.tar.gz"
+  sha256 "4b31244769a684a68ea06ae83df07edbd0274ad01c8a4d11ac944360fffa520d"
   license "MIT"
   head "https://github.com/devinatencio/lsdx.git", branch: "main"
 
