@@ -1,8 +1,8 @@
 class Portdx < Formula
   desc "Port and connection diagnostics for TCP/UDP listeners"
   homepage "https://github.com/devinatencio/portdx"
-  url "https://github.com/devinatencio/portdx/archive/refs/tags/v0.9.25.tar.gz"
-  sha256 "43f44ff85ef4671e5840833cde452132d0aef42fe03618b0ea14f829be6c00ef"
+  url "https://github.com/devinatencio/portdx/archive/refs/tags/v0.9.26.tar.gz"
+  sha256 "3126f1614afba05c8a45fae5d047052f3d64e6aab9818b74421f17b3c5876a29"
   license "MIT"
   head "https://github.com/devinatencio/portdx.git", branch: "main"
 
@@ -15,10 +15,21 @@ class Portdx < Formula
 
     man1.install "docs/portdx.1"
     doc.install "README.md"
+    bin.install "scripts/download-geoip.sh" => "portdx-download-geoip"
+  end
+
+  def caveats
+    <<~EOS
+      Optional GeoIP data can be downloaded with:
+        portdx-download-geoip
+      or, to skip the large city database:
+        portdx-download-geoip --no-city
+    EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/portdx --version")
     assert_match "find and free", shell_output("#{bin}/portdx --help")
+    assert_predicate bin/"portdx-download-geoip", :exist?
   end
 end
