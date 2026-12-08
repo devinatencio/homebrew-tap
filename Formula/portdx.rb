@@ -1,8 +1,8 @@
 class Portdx < Formula
   desc "Port and connection diagnostics for TCP/UDP listeners"
   homepage "https://github.com/devinatencio/portdx"
-  url "https://github.com/devinatencio/portdx/archive/refs/tags/v0.9.26.tar.gz"
-  sha256 "3126f1614afba05c8a45fae5d047052f3d64e6aab9818b74421f17b3c5876a29"
+  url "https://github.com/devinatencio/portdx/archive/refs/tags/v0.9.27.tar.gz"
+  sha256 "f4dfa18dd2b2d5441c3ca37bfbcdb732f2bdb9269a911180e79082e91339d57a"
   license "MIT"
   head "https://github.com/devinatencio/portdx.git", branch: "main"
 
@@ -16,6 +16,7 @@ class Portdx < Formula
     man1.install "docs/portdx.1"
     doc.install "README.md"
     bin.install "scripts/download-geoip.sh" => "portdx-download-geoip"
+    (pkgshare/"lig").install "completions/portdx.toml"
   end
 
   def caveats
@@ -24,6 +25,10 @@ class Portdx < Formula
         portdx-download-geoip
       or, to skip the large city database:
         portdx-download-geoip --no-city
+
+      Lig/Fig autocomplete spec:
+        #{opt_pkgshare}/lig/portdx.toml
+      Copy it into the folder printed by `lig specs path`.
     EOS
   end
 
@@ -31,5 +36,6 @@ class Portdx < Formula
     assert_match version.to_s, shell_output("#{bin}/portdx --version")
     assert_match "find and free", shell_output("#{bin}/portdx --help")
     assert_predicate bin/"portdx-download-geoip", :exist?
+    assert_predicate pkgshare/"lig/portdx.toml", :exist?
   end
 end
