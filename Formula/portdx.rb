@@ -1,8 +1,8 @@
 class Portdx < Formula
   desc "Port and connection diagnostics for TCP/UDP listeners"
   homepage "https://github.com/devinatencio/portdx"
-  url "https://github.com/devinatencio/portdx/archive/refs/tags/v0.9.29.tar.gz"
-  sha256 "0423b477f4c561a4d7b4420b5aae0a2f9c8d5b35916bb951654afd9612e5eaf6"
+  url "https://github.com/devinatencio/portdx/archive/refs/tags/v0.9.30.tar.gz"
+  sha256 "b223c69aa235d3e7516b65606b20a9730033de3b7e1ad1ae21e871dd88329d98"
   license "MIT"
   head "https://github.com/devinatencio/portdx.git", branch: "main"
 
