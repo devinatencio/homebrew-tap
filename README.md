@@ -1,4 +1,25 @@
-# Homebrew tap for lsdx and portdx
+# Homebrew tap for lsdx, portdx and histdx
+
+## histdx
+
+Install [histdx](https://github.com/devinatencio/histdx) on macOS:
+
+```sh
+brew install devinatencio/tap/histdx
+```
+
+Upgrade:
+
+```sh
+brew update
+brew upgrade histdx
+```
+
+Or build the latest `main`:
+
+```sh
+brew install --HEAD devinatencio/tap/histdx
+```
 
 ## lsdx
 
@@ -42,8 +63,8 @@ Or build the latest `main`:
 brew install --HEAD devinatencio/tap/portdx
 ```
 
-The formula builds from source with Go. It installs the `portdx` binary,
-`portdx.1` man page, README, and uses the MIT license.
+The formula builds from source with Go. It installs the `histdx` binary,
+`histdx.1` man page, README and docs, and uses the MIT license.
 
 ## Maintainer workflow
 
@@ -67,4 +88,7 @@ After tagging a release in `devinatencio/portdx`, update
 
 5. Commit and push this tap.
 
-The same workflow applies to `lsdx`.
+The same workflow applies to `lsdx` and `histdx`. For `histdx`, the `url`
+points at the source tarball attached to the GitHub release
+(`releases/download/vX.Y.Z/histdx-X.Y.Z.tar`) rather than the tag archive;
+the release workflow uploads that exact file and prints its `sha256`.
