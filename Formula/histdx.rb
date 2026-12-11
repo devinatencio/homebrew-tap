@@ -1,8 +1,8 @@
 class Histdx < Formula
   desc "Time machine for your shell history"
   homepage "https://github.com/devinatencio/histdx"
-  url "https://github.com/devinatencio/histdx/releases/download/v0.19.1/histdx-0.19.1.tar"
-  sha256 "589da5935da909761800f3a5d6ef9d9a54458f609635af06f4173b9afbcdf947"
+  url "https://github.com/devinatencio/histdx/releases/download/v0.20.0/histdx-0.20.0.tar"
+  sha256 "b7c84b4cbca528dc183af50b0eb59c1354e353c2aec8e9dbaca66b371b6e8bb1"
   license "MIT"
   head "https://github.com/devinatencio/histdx.git", branch: "main"
 
